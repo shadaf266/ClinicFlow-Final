@@ -1,0 +1,25 @@
+import { Router } from "express";
+import mongoose from "mongoose";
+import { sendSuccess } from "../utils/ApiResponse.js";
+import { protect } from "../middleware/auth.middleware.js";
+import authRoutes from "../modules/auth/auth.routes.js";
+import patientRoutes from "../modules/patients/patient.routes.js";
+import appointmentRoutes from "../modules/appointments/appointment.routes.js";
+import prescriptionRoutes from "../modules/prescriptions/prescription.routes.js";
+import followupRoutes from "../modules/followups/followup.routes.js";
+import paymentRoutes from "../modules/billing/payment.routes.js";
+import dashboardRoutes from "../modules/dashboard/dashboard.routes.js";
+import analyticsRoutes from "../modules/analytics/analytics.routes.js";
+
+const router=Router();
+router.get("/health",(req,res)=>sendSuccess(res,{message:"ClinicFlow API health check",data:{status:"running",database:mongoose.connection.readyState===1?"connected":"disconnected",timestamp:new Date().toISOString()}}));
+router.use("/auth",authRoutes);
+router.use(protect);
+router.use("/patients",patientRoutes);
+router.use("/appointments",appointmentRoutes);
+router.use("/prescriptions",prescriptionRoutes);
+router.use("/followups",followupRoutes);
+router.use("/payments",paymentRoutes);
+router.use("/dashboard",dashboardRoutes);
+router.use("/analytics",analyticsRoutes);
+export default router;
