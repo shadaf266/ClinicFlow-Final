@@ -1,15 +1,21 @@
+
+/* =========================================
+   CLINICFLOW - MAIN APPLICATION LAYOUT
+========================================= */
+
 .layout {
   min-height: 100vh;
-  background: #f1f5f9;
+  background: var(--background);
 }
 
-/* Sidebar */
+/* SIDEBAR */
+
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: 240px;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
   z-index: 40;
   overflow-y: auto;
   transform: translateX(-100%);
@@ -39,20 +45,20 @@
   gap: 0.75rem;
   padding: 0.7rem 0.9rem;
   margin-bottom: 0.25rem;
-  border-radius: 8px;
-  color: #cbd5e1;
+  border-radius: var(--radius-md);
+  color: var(--sidebar-text);
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-link:hover {
   background: #1e293b;
-  color: #fff;
+  color: #ffffff;
 }
 
 .sidebar-link.active {
-  background: #0f766e;
-  color: #fff;
+  background: var(--sidebar-active);
+  color: #ffffff;
 }
 
 .sidebar-link:focus-visible,
@@ -69,7 +75,8 @@
   z-index: 30;
 }
 
-/* Main area */
+/* MAIN AREA */
+
 .layout-main {
   min-height: 100vh;
   display: flex;
@@ -79,9 +86,11 @@
 .layout-content {
   flex: 1;
   padding: 1.25rem;
+  background: var(--background);
 }
 
-/* Navbar */
+/* NAVBAR */
+
 .navbar {
   position: sticky;
   top: 0;
@@ -89,14 +98,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: var(--header-height);
   padding: 0.75rem 1.25rem;
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .navbar-menu {
   border: none;
   background: transparent;
+  color: var(--text-primary);
   font-size: 1.5rem;
   cursor: pointer;
   line-height: 1;
@@ -119,28 +130,32 @@
 .navbar-name {
   font-weight: 600;
   font-size: 0.95rem;
+  color: var(--text-primary);
 }
 
 .navbar-role {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .navbar-logout {
   padding: 0.45rem 0.9rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.2s;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .navbar-logout:hover {
-  background: #f1f5f9;
+  background: var(--surface-secondary);
+  border-color: var(--primary);
 }
 
-/* Page header */
+/* PAGE HEADER */
+
 .page-header {
   display: flex;
   flex-wrap: wrap;
@@ -153,14 +168,16 @@
 .page-header h2 {
   margin: 0;
   font-size: 1.5rem;
+  color: var(--text-primary);
 }
 
 .page-header p {
   margin: 0.25rem 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
-/* Desktop: sidebar always visible, hamburger hidden */
+/* DESKTOP LAYOUT */
+
 @media (min-width: 992px) {
   .sidebar {
     transform: none;
@@ -180,5 +197,39 @@
 
   .layout-content {
     padding: 1.75rem;
+  }
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+  .layout-content {
+    padding: 1rem;
+  }
+
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .sidebar {
+    width: min(280px, 85vw);
+  }
+
+  .page-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .navbar-right {
+    gap: 0.65rem;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-link,
+  .navbar-logout {
+    transition: none;
   }
 }
